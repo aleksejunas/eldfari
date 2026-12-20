@@ -140,10 +140,13 @@ Duel mode first (playable), then a race mode.
 - [ ] Mass = ship + fuel + ammo (the trade-off between load and speed)
 - [ ] Liquid (drag per pixel) and more levels
 
-## Small and useful (done)
+## Small and useful
 
 - [x] Hall of fame: top 10 times per level with initials, and wins per
       initials in duel and race (the winner enters them), shown in the menu
+- [x] Visitor counter on the web page (GoatCounter: visits and Play clicks)
+- [ ] Own domain for the web version (GitHub Pages custom domain). The hall
+      of fame in browsers is lost then: localStorage follows the address
 - [x] Version info in the HUD (git commit + time), to see which build the web
       version is running (`game/version.go`)
 - [x] Arrows towards the nearest crystal and pad (start pad once all

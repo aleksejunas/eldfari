@@ -54,6 +54,9 @@ single-key shortcuts or a Vim-style extension (Vimium etc.). Turn those off
 for the site, or use another browser. In the browser, best times are saved
 in localStorage.
 
+The page counts visits and clicks on Play with
+[GoatCounter](https://www.goatcounter.com/), without cookies.
+
 ## Run locally
 
 ```sh

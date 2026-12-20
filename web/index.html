@@ -91,6 +91,8 @@
         play.focus();
         play.onclick = () => {
           document.getElementById("intro").remove();
+          // Missing when an ad blocker stops it; the game must start anyway.
+          window.goatcounter?.count?.({ path: "play", title: "Play", event: true });
           go.run(result.instance);
         };
       })
@@ -99,5 +101,9 @@
         console.error(err);
       });
   </script>
+
+  <!-- Visitor counter without cookies: https://aleksejunas.goatcounter.com -->
+  <script data-goatcounter="https://aleksejunas.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

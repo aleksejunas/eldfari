@@ -4,8 +4,8 @@ Rewrite this file instead of appending. Max ~40 lines.
 
 ## Now
 
-- Nothing in progress. Last done: race shields (take one crash); fixed the
-  race crashing on power-up drawing.
+- Nothing in progress. Last done: visitor counter on the web page (page
+  views and a `play` event, on aleksejunas.goatcounter.com).
   Duel, race and pads are not run by Claude: need play-testing.
 
 ## Next
@@ -17,6 +17,8 @@ Rewrite this file instead of appending. Max ~40 lines.
 4. Play-test crystals levels 30–60, especially fuel on Langvegr.
 5. Joy-Cons and more controllers: `go run ./cmd/padlisten`, then a line in
    `extraMappings` (game/input.go).
+6. Own domain on GitHub Pages (the user buys it). Moving loses the hall of
+   fame in browsers: localStorage belongs to the address.
 
 ## Decisions
 

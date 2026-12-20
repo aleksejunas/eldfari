@@ -96,8 +96,8 @@ Everything outside the world is solid.
   the user is Norwegian.
 - Markdown lines are at most 80 characters (markdownlint MD013). Use lists
   instead of tables when rows would get longer.
-- Browser/WASM code (`web/`, workflow, browser storage): the user writes it
-  themselves. Explain and give code to copy, do not edit those files.
+- Browser/WASM code (`web/`, workflow, browser storage): Claude may edit it
+  when the user asks for it. Explain what changed and why.
 
 ## Working style (save tokens)
 
