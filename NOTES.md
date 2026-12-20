@@ -17,8 +17,12 @@ Rewrite this file instead of appending. Max ~40 lines.
 4. Play-test crystals levels 30–60, especially fuel on Langvegr.
 5. Joy-Cons and more controllers: `go run ./cmd/padlisten`, then a line in
    `extraMappings` (game/input.go).
-6. Own domain on GitHub Pages (the user buys it). Moving loses the hall of
-   fame in browsers: localStorage belongs to the address.
+6. Own domain: bought, registration can take until 2026-12-22 (ask the user
+   for the exact name). Order: DNS (4 A records to GitHub Pages, `www` CNAME
+   to aleksejunas.github.io) and verify it in GitHub's Pages settings; only
+   when DNS answers, set it on Pages (the old link redirects at once), then
+   HTTPS and README. Browser hall of fame is lost: localStorage follows the
+   address.
 
 ## Decisions
 
