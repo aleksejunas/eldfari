@@ -13,7 +13,8 @@
     #intro { position: fixed; inset: 0; overflow-y: auto; display: flex;
              padding: 16px; box-sizing: border-box; }
     .card { max-width: 58em; margin: auto; line-height: 1.45; }
-    /* Two columns: goal and tips on the left, keys on the right. */
+    /* Two columns of about the same height: goal and gamepad on the left,
+       keyboard and tips on the right. */
     .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3em; }
     @media (max-aspect-ratio: 1/1) { .columns { grid-template-columns: 1fr; } }
     h1 { margin: 0 0 0.1em; font-size: 2.2em; letter-spacing: 0.08em; }
@@ -49,14 +50,17 @@
       <p>Land on any pad to refuel. Too fast or too tilted and you crash.
         The yellow arrow points to the nearest crystal, the orange one to a pad.</p>
 
-      <h2>Tips</h2>
-      <p class="note">Your best times are saved in this browser. If some keys do
-        nothing, a browser shortcut or extension is catching them: try another
-        browser.</p>
+      <h2>Gamepad (one per player)</h2>
+      <dl class="keys">
+        <dt>stick or d-pad</dt><dd>turn</dd>
+        <dt>RT / R2</dt><dd>thrust</dd>
+        <dt>A / ×, B / ○</dt><dd>fire, bomb</dd>
+        <dt>Start</dt><dd>menu</dd>
+      </dl>
       </div>
 
       <div>
-      <h2>Keys</h2>
+      <h2>Keyboard</h2>
       <h3>One player</h3>
       <dl class="keys">
         <dt>A / D or ← →</dt><dd>turn</dd>
@@ -74,13 +78,11 @@
         <dt>← / →, ↑</dt><dd>player 2: turn, thrust</dd>
         <dt>Ctrl, Alt (right)</dt><dd>player 2: fire, bomb (duel)</dd>
       </dl>
-      <h3>Gamepad (one per player)</h3>
-      <dl class="keys">
-        <dt>stick or d-pad</dt><dd>turn</dd>
-        <dt>RT / R2</dt><dd>thrust</dd>
-        <dt>A / ×, B / ○</dt><dd>fire, bomb</dd>
-        <dt>Start</dt><dd>menu</dd>
-      </dl>
+
+      <h2>Tips</h2>
+      <p class="note">Your best times are saved in this browser. If some keys do
+        nothing, a browser shortcut or extension is catching them: try another
+        browser.</p>
       </div>
       </div>
 
