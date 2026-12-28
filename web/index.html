@@ -8,22 +8,26 @@
   <style>
     html, body { margin: 0; height: 100%; background: #2b2626; color: #dcd7d2;
                  font-family: system-ui, sans-serif; }
-    /* Scrolls when the card is taller than the window, so Play is always reachable. */
+    /* fitIntro() picks the card's font size so it fills the window without
+       scrolling. Scrolling is only a fallback for very small screens. */
     #intro { position: fixed; inset: 0; overflow-y: auto; display: flex;
              padding: 16px; box-sizing: border-box; }
-    .card { max-width: 480px; margin: auto; line-height: 1.5; }
-    h1 { margin: 0 0 4px; font-size: 2.2rem; letter-spacing: 0.08em; }
-    .tagline { margin: 0 0 20px; color: #8c827c; }
-    h2 { margin: 20px 0 6px; font-size: 0.8rem; letter-spacing: 0.1em;
+    .card { max-width: 58em; margin: auto; line-height: 1.45; }
+    /* Two columns: goal and tips on the left, keys on the right. */
+    .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3em; }
+    @media (max-aspect-ratio: 1/1) { .columns { grid-template-columns: 1fr; } }
+    h1 { margin: 0 0 0.1em; font-size: 2.2em; letter-spacing: 0.08em; }
+    .tagline { margin: 0 0 0.5em; color: #8c827c; }
+    h2 { margin: 1.2em 0 0.4em; font-size: 0.8em; letter-spacing: 0.1em;
          text-transform: uppercase; color: #8c827c; }
-    h3 { margin: 12px 0 4px; font-size: 0.85rem; font-weight: 600; color: #8c827c; }
+    h3 { margin: 0.7em 0 0.2em; font-size: 0.85em; font-weight: 600; color: #8c827c; }
     p { margin: 0 0 8px; }
     /* Each row: the keys on the left, what they do on the right. */
-    .keys { display: grid; grid-template-columns: 11em 1fr; gap: 2px 12px; margin: 0; }
-    .keys dt { color: #f5d68a; font-family: ui-monospace, monospace; }
+    .keys { display: grid; grid-template-columns: 12em 1fr; gap: 2px 12px; margin: 0; }
+    .keys dt { white-space: nowrap; color: #f5d68a; font-family: ui-monospace, monospace; }
     .keys dd { margin: 0; }
-    .note { font-size: 0.85rem; color: #8c827c; }
-    button { margin-top: 24px; padding: 10px 28px; font: inherit; font-weight: 600;
+    .note { font-size: 0.85em; color: #8c827c; }
+    button { margin-top: 1.2em; padding: 10px 28px; font: inherit; font-weight: 600;
              color: #2b2626; background: #e8a85a; border: 0; border-radius: 6px;
              cursor: pointer; }
     button:disabled { background: #5a504c; color: #8c827c; cursor: wait; }
@@ -35,6 +39,8 @@
       <h1>eldfari</h1>
       <p class="tagline">A gravity cave flyer. Keyboard or gamepad.</p>
 
+      <div class="columns">
+      <div>
       <h2>Goal</h2>
       <p>Fly through the cave and collect every crystal. Then land gently back
         on the pad you started from. Your time starts when you lift off.</p>
@@ -43,6 +49,13 @@
       <p>Land on any pad to refuel. Too fast or too tilted and you crash.
         The yellow arrow points to the nearest crystal, the orange one to a pad.</p>
 
+      <h2>Tips</h2>
+      <p class="note">Your best times are saved in this browser. If some keys do
+        nothing, a browser shortcut or extension is catching them: try another
+        browser.</p>
+      </div>
+
+      <div>
       <h2>Keys</h2>
       <h3>One player</h3>
       <dl class="keys">
@@ -68,11 +81,8 @@
         <dt>A / ×, B / ○</dt><dd>fire, bomb</dd>
         <dt>Start</dt><dd>menu</dd>
       </dl>
-
-      <h2>Tips</h2>
-      <p class="note">Your best times are saved in this browser. If some keys do
-        nothing, a browser shortcut or extension is catching them: try another
-        browser.</p>
+      </div>
+      </div>
 
       <button id="play" disabled>Loading…</button>
     </div>
@@ -80,6 +90,24 @@
 
   <script src="wasm_exec.js"></script>
   <script>
+    // Largest font size (9–24 px) at which the whole card fits the window.
+    function fitIntro() {
+      const intro = document.getElementById("intro");
+      if (!intro) return;
+      const card = intro.querySelector(".card");
+      let lo = 9, hi = 24;
+      while (hi - lo > 0.25) {
+        const mid = (lo + hi) / 2;
+        card.style.fontSize = mid + "px";
+        const fits = card.offsetHeight <= intro.clientHeight - 32 &&
+                     card.scrollWidth <= intro.clientWidth - 32;
+        if (fits) lo = mid; else hi = mid;
+      }
+      card.style.fontSize = lo + "px";
+    }
+    fitIntro();
+    addEventListener("resize", fitIntro);
+
     const go = new Go();
     const play = document.getElementById("play");
 

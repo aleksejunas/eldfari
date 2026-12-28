@@ -15,7 +15,7 @@ modes are on the way.
 
 ## Play in the browser
 
-**<https://aleksejunas.github.io/eldfari/>**
+**<https://eldfari.com>**
 
 Fly through the caves, collect every crystal and land gently back on the pad
 you started from. Land on any pad to refuel. Too fast or too tilted and you

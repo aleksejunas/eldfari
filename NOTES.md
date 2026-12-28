@@ -4,9 +4,9 @@ Rewrite this file instead of appending. Max ~40 lines.
 
 ## Now
 
-- Nothing in progress. Last done: visitor counter on the web page (page
-  views and a `play` event, on aleksejunas.goatcounter.com).
-  Duel, race and pads are not run by Claude: need play-testing.
+- Nothing in progress. Last done: the game is on eldfari.com (GitHub Pages
+  custom domain, DNS at webhuset.no); the intro page is two columns and
+  picks its font size so it fits the window without scrolling.
 
 ## Next
 
@@ -17,12 +17,6 @@ Rewrite this file instead of appending. Max ~40 lines.
 4. Play-test crystals levels 30–60, especially fuel on Langvegr.
 5. Joy-Cons and more controllers: `go run ./cmd/padlisten`, then a line in
    `extraMappings` (game/input.go).
-6. Own domain: eldfari.com, ordered at webhuset.no, registration can take
-   until 2026-12-22. Order: DNS (4 A records to GitHub Pages, `www` CNAME
-   to aleksejunas.github.io) and verify it in GitHub's Pages settings; only
-   when DNS answers, set it on Pages (the old link redirects at once), then
-   HTTPS and README. Browser hall of fame is lost: localStorage follows the
-   address.
 
 ## Decisions
 
