@@ -58,6 +58,10 @@ type Game struct {
 	version string
 	wasWon  bool
 	showFPS bool // FPS overlay, toggled with I
+
+	snd     *sounds
+	sndPrev [2]soundState // per ship, see updateSound
+	sndMenu [2]int        // menu selection in the last frame, for clicks
 	fps     fpsMeter
 
 	inMenu bool // the mode and level chooser is shown instead of the game
@@ -97,6 +101,7 @@ func newGame() *Game {
 		scale:   1,
 		zoomIdx: 2, // 2x
 		version: version(),
+		snd:     newSounds(),
 	}
 	g.setLevel(0)
 	g.openMenu()
@@ -134,6 +139,7 @@ func (g *Game) zoom() float64 { return zoomSteps[g.zoomIdx] * g.scale }
 func (g *Game) reset() {
 	g.parts = nil
 	g.entry, g.lastRank, g.lastWins, g.prevWin = nil, -1, 0, -1
+	defer g.resetSoundState()
 	if g.players() != nil {
 		g.resetTwoPlayer()
 		return
@@ -163,8 +169,12 @@ func (g *Game) cameraTarget() (float64, float64) {
 
 func (g *Game) Update() error {
 	g.tick++
+	defer g.updateSound()
 	if inpututil.IsKeyJustPressed(ebiten.KeyF) {
 		ebiten.SetFullscreen(!ebiten.IsFullscreen())
+	}
+	if inpututil.IsKeyJustPressed(ebiten.KeyV) {
+		g.snd.muted = !g.snd.muted
 	}
 	if g.inMenu {
 		g.updateMenu()

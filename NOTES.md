@@ -4,12 +4,10 @@ Rewrite this file instead of appending. Max ~40 lines.
 
 ## Now
 
-- Nothing in progress. Last done: the game is on eldfari.com (GitHub Pages
-  custom domain, DNS at webhuset.no); the intro page is two columns and
-  picks its font size so it fits the window without scrolling.
-  Phones and tablets (touch, no mouse) get a notice that the game needs a
-  keyboard or gamepad. Link preview: Open Graph tags, `web/preview.png`
-  (Hellir drawn as SVG from its JSON, not a screenshot), `web/favicon.svg`.
+- Nothing in progress. Last done: sound effects (`game/sound.go`,
+  synthesized): engine loop, crash, landing, crystal, hook, win, refuel
+  ticks, menu clicks; duel shots, bombs, hits, power-ups. `V` mutes (not
+  saved). Not heard by Claude: the user tunes volumes and sounds by ear.
 
 ## Next
 

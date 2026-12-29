@@ -43,8 +43,8 @@ crystals. When all are taken and both have landed, most crystals wins.
 
 Keys: `A`/`D` or arrows = rotate, `W`/up/space = thrust, `R` = restart,
 `N`/`P` = next/previous level, `M`/`Esc` = menu (mode and level), `Z` = zoom,
-`F` = fullscreen, `I` = FPS and
-slowest frame (to spot hitches).
+`F` = fullscreen, `V` = sound on/off, `I` = FPS and slowest frame (to spot
+hitches).
 
 Gamepads (PS4, Switch, Xbox): left stick or d-pad turns, RT/R2 thrust, A/×
 fire, B/○ bomb, Start menu. The first pad is player 1, the second player 2.
@@ -107,6 +107,7 @@ Both are build output and ignored by git.
 - `game/hud.go`: the HUD (fuel, speed, time, crystals, messages), drawn with
   the Go fonts and scaled by the window height.
 - `game/fx.go`: exhaust, wreckage and refuel sparks (line segments).
+- `game/sound.go`: sound effects, synthesized at start-up (no sound files).
 - `game/scores.go`: top 10 per level with initials (`entry.go` is the
   input), saved as JSON in the config dir or in localStorage.
 - `game/version.go`: git commit and time the binary was built from, shown in

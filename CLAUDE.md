@@ -19,8 +19,9 @@ go run ./cmd/levelstat   # narrowest gap + route length per level
   `World.Step` per `Update`.
 - `game/` is the Ebitengine front end: window, input, camera, drawing and HUD
   (`game.go`), particles (`fx.go`, cosmetic only, uses `math/rand`, never
-  affects `sim`), best times and version info. Root `main.go` only calls
-  `game.Run()`.
+  affects `sim`), sound (`sound.go`, synthesized, events found by comparing
+  state with the last frame; `V` mutes), best times and version info. Root
+  `main.go` only calls `game.Run()`.
 - New game logic belongs in `sim/` with tests, not in `game/`.
 - Game modes: `sim.Mode` (crystals, cargo, duel, race) on each `Level`;
   `World.Step` switches on it. Cargo mode lives in `sim/cargo.go` (rope,
