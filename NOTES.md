@@ -8,7 +8,8 @@ Rewrite this file instead of appending. Max ~40 lines.
   custom domain, DNS at webhuset.no); the intro page is two columns and
   picks its font size so it fits the window without scrolling.
   Phones and tablets (touch, no mouse) get a notice that the game needs a
-  keyboard or gamepad. Next for sharing: link preview (Open Graph, favicon).
+  keyboard or gamepad. Link preview: Open Graph tags, `web/preview.png`
+  (Hellir drawn as SVG from its JSON, not a screenshot), `web/favicon.svg`.
 
 ## Next
 

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -16 32 32">
+  <!-- The ship from sim/world.go (shipShape), with an exhaust flame. -->
+  <rect x="-16" y="-16" width="32" height="32" rx="6" fill="#2b2626"/>
+  <polygon points="-6,9.5 6,9.5 0,15.5" fill="#e8a85a"/>
+  <polygon points="0,-13 -8,8.5 8,8.5" fill="none" stroke="#dcd7d2"
+           stroke-width="2.2" stroke-linejoin="round"/>
+</svg>
