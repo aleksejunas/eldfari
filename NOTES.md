@@ -7,6 +7,8 @@ Rewrite this file instead of appending. Max ~40 lines.
 - Nothing in progress. Last done: the game is on eldfari.com (GitHub Pages
   custom domain, DNS at webhuset.no); the intro page is two columns and
   picks its font size so it fits the window without scrolling.
+  Phones and tablets (touch, no mouse) get a notice that the game needs a
+  keyboard or gamepad. Next for sharing: link preview (Open Graph, favicon).
 
 ## Next
 

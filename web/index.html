@@ -28,6 +28,10 @@
     .keys dt { white-space: nowrap; color: #f5d68a; font-family: ui-monospace, monospace; }
     .keys dd { margin: 0; }
     .note { font-size: 0.85em; color: #8c827c; }
+    /* Shown only on touch screens without a mouse (phones, tablets). */
+    #touch-only { display: none; margin: 0 0 0.5em; padding: 0.6em 0.9em;
+                  border-left: 4px solid #e8a85a; background: #3a3331; }
+    .touch-only #touch-only { display: block; }
     button { margin-top: 1.2em; padding: 10px 28px; font: inherit; font-weight: 600;
              color: #2b2626; background: #e8a85a; border: 0; border-radius: 6px;
              cursor: pointer; }
@@ -39,6 +43,8 @@
     <div class="card">
       <h1>eldfari</h1>
       <p class="tagline">A gravity cave flyer. Keyboard or gamepad.</p>
+      <p id="touch-only"><strong>This game needs a keyboard or a gamepad.</strong>
+        It has no touch controls: open eldfari.com on a computer.</p>
 
       <div class="columns">
       <div>
@@ -92,6 +98,12 @@
 
   <script src="wasm_exec.js"></script>
   <script>
+    // Phones and tablets: a touch screen and no mouse or touchpad.
+    if (matchMedia("(pointer: coarse)").matches &&
+        !matchMedia("(any-pointer: fine)").matches) {
+      document.documentElement.classList.add("touch-only");
+    }
+
     // Largest font size (9–24 px) at which the whole card fits the window.
     function fitIntro() {
       const intro = document.getElementById("intro");
