@@ -8,6 +8,9 @@ Rewrite this file instead of appending. Max ~40 lines.
   synthesized): engine loop, crash, landing, crystal, hook, win, refuel
   ticks, menu clicks; duel shots, bombs, hits, power-ups. `V` mutes (not
   saved). Not heard by Claude: the user tunes volumes and sounds by ear.
+- Web: a full-screen warning on touch screens and screens under 1000 px
+  (needs keyboard or gamepad, best on a big screen). A button, a key
+  press or a connected gamepad hides it.
 
 ## Next
 

@@ -48,6 +48,21 @@
     #touch-only { display: none; margin: 0 0 0.5em; padding: 0.6em 0.9em;
                   border-left: 4px solid #e8a85a; background: #3a3331; }
     .touch-only #touch-only { display: block; }
+    /* Full-screen warning on touch screens and small screens. It goes away
+       with the button, a key press or a gamepad that connects. */
+    #device-warning { display: none; position: fixed; inset: 0; z-index: 10;
+                      overflow-y: auto; padding: 24px; box-sizing: border-box;
+                      background: #2b2626; text-align: center; font-size: 18px; }
+    .warn-device #device-warning { display: flex; }
+    #device-warning > div { margin: auto; max-width: 30em; }
+    #device-warning .big { font-size: 3.5em; line-height: 1; margin: 0 0 0.2em; }
+    #device-warning h2 { margin: 0 0 0.6em; font-size: 1.6em; letter-spacing: 0;
+                         text-transform: none; color: #e8a85a; }
+    #device-warning ul { text-align: left; display: inline-block; margin: 0 0 1em;
+                         padding-left: 1.2em; line-height: 1.6; }
+    #device-warning .screen { padding: 0.6em 0.9em; border: 2px solid #e8a85a;
+                              border-radius: 6px; }
+    #device-warning button { background: #5a504c; color: #dcd7d2; }
     button { margin-top: 1.2em; padding: 10px 28px; font: inherit; font-weight: 600;
              color: #2b2626; background: #e8a85a; border: 0; border-radius: 6px;
              cursor: pointer; }
@@ -55,12 +70,27 @@
   </style>
 </head>
 <body>
+  <div id="device-warning" role="alertdialog" aria-labelledby="warn-title">
+    <div>
+      <p class="big">⌨️ 🎮</p>
+      <h2 id="warn-title">You need a keyboard or a gamepad</h2>
+      <p>eldfari has no touch controls. To play, use one of these:</p>
+      <ul>
+        <li>a computer with a keyboard</li>
+        <li>an iPad or tablet with a keyboard</li>
+        <li>any device with a gamepad connected</li>
+      </ul>
+      <p class="screen"><strong>Best on a big screen.</strong>
+        The caves are large, and on a small screen you see little of them.</p>
+      <button id="warn-ok">I have a keyboard or gamepad</button>
+    </div>
+  </div>
   <div id="intro">
     <div class="card">
       <h1>eldfari</h1>
       <p class="tagline">A gravity cave flyer. Keyboard or gamepad.</p>
       <p id="touch-only"><strong>This game needs a keyboard or a gamepad.</strong>
-        It has no touch controls: open eldfari.com on a computer.</p>
+        It has no touch controls. Best on a big screen.</p>
 
       <div class="columns">
       <div>
@@ -119,6 +149,17 @@
     if (matchMedia("(pointer: coarse)").matches &&
         !matchMedia("(any-pointer: fine)").matches) {
       document.documentElement.classList.add("touch-only");
+    }
+
+    // The big warning: touch screens and screens narrower than a laptop.
+    if (document.documentElement.classList.contains("touch-only") ||
+        Math.max(screen.width, screen.height) < 1000) {
+      const root = document.documentElement;
+      root.classList.add("warn-device");
+      const hide = () => root.classList.remove("warn-device");
+      document.getElementById("warn-ok").onclick = hide;
+      addEventListener("keydown", hide, { once: true });
+      addEventListener("gamepadconnected", hide, { once: true });
     }
 
     // Largest font size (9–24 px) at which the whole card fits the window.
